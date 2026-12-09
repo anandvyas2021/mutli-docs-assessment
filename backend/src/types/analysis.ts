@@ -25,7 +25,7 @@ export interface ComparisonRow {
   sources: Source[];
 }
 
-export interface MissiongInfoItem {
+export interface MissingInformationItem {
   id: string;
   field: string;
   description: string;
@@ -33,11 +33,21 @@ export interface MissiongInfoItem {
   sources: Source[];
 }
 
+export type MissiongInfoItem = MissingInformationItem;
+
+export interface AnalyzedDocument {
+  documentId: string;
+  filename: string;
+  truncated: boolean;
+}
+
 export interface AnalysisResult {
   analysisId: string;
   facts: ExtractedFact[];
   discrepancies: Discrepancy[];
-  comparisonRows: ComparisonRow[];
-  missingInfo: MissiongInfoItem[];
+  consolidatedSummary: string;
+  comparisonTable: ComparisonRow[];
+  missingInformation: MissingInformationItem[];
+  documents: AnalyzedDocument[];
   sources: Source[];
 }
