@@ -107,7 +107,7 @@ function mockExtractFacts(
         continue;
       }
 
-      const labeledValue = value.match(/^([^:=]{1,100})\s*[:=]\s*(.+)$/);
+      const labeledValue = value.match(/^([^:=|]{1,100})\s*[:=|]\s*(.+)$/);
       const claim = labeledValue?.[1].trim() || value.slice(0, 100);
       const factValue = labeledValue?.[2].trim() || value;
       facts.push(makeFact(documentId, filename, {
@@ -175,6 +175,8 @@ function mockCompareFacts(
     { field: "Date of birth", pattern: /\b(date\s*of\s*birth|birth\s*date|dob)\b/i },
     { field: "Address", pattern: /\b(address|residence|residential)\b/i },
     { field: "Government ID", pattern: /\b(government\s*id|identity\s*document|passport|national\s*id)\b/i },
+    { field: "KYC evidence", pattern: /\bkyc\b/i },
+    { field: "Ultimate beneficial owner (UBO)", pattern: /\b(ultimate beneficial owner|beneficial owner|ubo)\b/i },
   ];
   const missingInformation = kycFields.flatMap(({ field, pattern }) => {
     const matchingFacts = allFacts.filter((fact) => pattern.test(fact.claim));
